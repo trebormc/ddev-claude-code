@@ -146,6 +146,8 @@ Since it lives in the shared config directory, permission changes apply to all D
 
 Claude Code communicates with the web container via SSH (`ssh web`), giving it full CLI access to drush, composer, phpunit, phpstan, and any other tool in the web container. SSH keys are auto-generated per project in `.ddev/.agent-ssh-keys/`. Playwright MCP is accessed over HTTP for browser automation and visual testing.
 
+When the other harness is installed too, this container also reaches it as `ssh opencode`. The `ai-delegate` command (shipped by [ddev-agents-sync](https://github.com/trebormc/ddev-agents-sync), on the `PATH` here) uses that path to hand one task to the harness `.env.agents` names for routine work, independent review or visual review. See "Cross-Harness Delegation" in that add-on's README.
+
 ## Commands
 
 | Command | Description |
